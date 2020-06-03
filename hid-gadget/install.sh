@@ -168,11 +168,21 @@ on_install() {
 
   set_permissions
 
-  # Patch ueventd.rc
+  section_begin='### HID BEGIN'
+  section_end='### HID END'
+
   mount -o rw,remount / || mount -o rw,remount /system
-  # echo '### HID BEGIN\n### HID END\n' >> /ueventd.rc
-  # replace_section /ueventd.rc '### HID BEGIN' '### HID END' '### HID BEGIN\n/dev/hidg* 0666 root root\n### HID END'
-  insert_line /ueventd.rc "/dev/hidg" after "/dev/vndbinder.*root.*root" "# HID driver\n/dev/hidg* 0666 root root"
+
+  # Patch init.usb.configfs.rc
+  echo -e "${section_begin}\n${section_end}\n" >> /init.usb.configfs.rc
+  replace_section /init.usb.configfs.rc "${section_begin}" "${section_end}" "${section_begin}\nimport /system/etc/init/hid-gadget.rc\n${section_end}"
+  import /system/etc/init/hid-gadget.rc
+
+  # Patch ueventd.rc
+  echo -e "${section_begin}\n${section_end}\n" >> /ueventd.rc
+  replace_section /ueventd.rc "${section_begin}" "${section_end}" "${section_begin}\n/dev/hidg* 0666 root root\n${section_end}"
+  # insert_line /ueventd.rc "/dev/hidg" after "/dev/vndbinder.*root.*root" "# HID driver\n/dev/hidg* 0666 root root"
+
   mount -o ro,remount / || mount -o ro,remount /system
 }
 

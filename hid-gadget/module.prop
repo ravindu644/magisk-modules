@@ -1,6 +1,6 @@
 id=enable-hid-gadget-function
 name=Enable HID gadget function
-version=0.1.2
+version=0.1.3
 versionCode=1
 author=fasheng
 description=Enable HID gadget function to emulate Android device as USB keyboard/mouse

@@ -27,12 +27,19 @@ remove_section() {
   fi;
 }
 
-# Patch ueventd.rc
+section_begin='### HID BEGIN'
+section_end='### HID END'
+
 mount -o rw,remount / || mount -o rw,remount /system
-# replace_line /ueventd.rc "# HID driver\n/dev/hidg\* 0666 root root"
-# remove_section /ueventd.rc '### HID BEGIN' '### HID END'
-remove_line /ueventd.rc "# HID driver"
-remove_line /ueventd.rc "/dev/hidg\* 0666 root root"
+
+# Restore init.usb.configfs.rc
+remove_section /init.usb.configfs.rc "${section_begin}" "${section_end}"
+
+# Restore ueventd.rc
+remove_section /ueventd.rc "${section_begin}" "${section_end}"
+# remove_line /ueventd.rc "# HID driver"
+# remove_line /ueventd.rc "/dev/hidg\* 0666 root root"
+
 mount -o ro,remount / || mount -o ro,remount /system
 
 /vendor/ueventd.rc
