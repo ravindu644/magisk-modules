@@ -18,9 +18,9 @@ mkdir -p /config/usb_gadget/g1/functions/hid.0
 echo "1" > /config/usb_gadget/g1/functions/hid.0/protocol
 echo "1" > /config/usb_gadget/g1/functions/hid.0/subclass
 echo "8" > /config/usb_gadget/g1/functions/hid.0/report_length
-cp /system/keyboard-descriptor.bin /config/usb_gadget/g1/functions/hid.0/report_desc
+cp /system/etc/keyboard-descriptor.bin /config/usb_gadget/g1/functions/hid.0/report_desc
 mkdir -p /config/usb_gadget/g1/functions/hid.1
 echo "1" > /config/usb_gadget/g1/functions/hid.1/protocol
 echo "2" > /config/usb_gadget/g1/functions/hid.1/subclass
 echo "4" > /config/usb_gadget/g1/functions/hid.1/report_length
-cp /system/mouse-descriptor.bin /config/usb_gadget/g1/functions/hid.1/report_desc
+cp /system/etc/mouse-descriptor.bin /config/usb_gadget/g1/functions/hid.1/report_desc
