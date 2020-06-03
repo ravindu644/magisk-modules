@@ -32,6 +32,8 @@ section_end='### HID END'
 
 mount -o rw,remount / || mount -o rw,remount /system
 
+rm -rf /hid-gadget
+
 # Restore init.usb.configfs.rc
 remove_section /init.usb.configfs.rc "${section_begin}" "${section_end}"
 

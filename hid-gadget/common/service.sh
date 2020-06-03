@@ -9,6 +9,10 @@ MODDIR=${0%/*}
 # This script will be executed in late_start service mode
 
 # sleep 3
+# setprop sys.usb.config win,hid,adb
+
+# TODO: remove
+# sleep 3
 # mkdir -p /config/usb_gadget/g1/functions/hid.0
 # mkdir -p /config/usb_gadget/g1/functions/hid.1
 
