@@ -1,0 +1,6 @@
+id=fix-lock-screen-touch-for-lg-g7
+name=Fix Lock Screen Touch for LG G7
+version=0.1.0
+versionCode=1
+author=fasheng
+description=Fix Lock Screen Touch for LG G7 on GSI and custom roms
