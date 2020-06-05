@@ -1,12 +1,3 @@
-
-# remove_line <file> <line match string>
-remove_line() {
-  if grep -q "$2" $1; then
-    local line=$(grep -n "$2" $1 | head -n1 | cut -d: -f1);
-    sed -i "${line}d" $1;
-  fi;
-}
-
 # remove_section <file> <begin search string> <end search string>
 remove_section() {
   local begin endstr last end;
@@ -27,8 +18,8 @@ remove_section() {
   fi;
 }
 
-section_begin='### HID BEGIN'
-section_end='### HID END'
+section_begin='### HID GADGET BEGIN'
+section_end='### HID GADGET END'
 
 mount -o rw,remount / || mount -o rw,remount /system
 
@@ -39,8 +30,6 @@ remove_section /init.usb.configfs.rc "${section_begin}" "${section_end}"
 
 # Restore ueventd.rc
 remove_section /ueventd.rc "${section_begin}" "${section_end}"
-# remove_line /ueventd.rc "# HID driver"
-# remove_line /ueventd.rc "/dev/hidg\* 0666 root root"
 
 mount -o ro,remount / || mount -o ro,remount /system
 

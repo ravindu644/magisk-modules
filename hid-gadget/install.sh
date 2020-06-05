@@ -118,60 +118,56 @@ print_modname() {
   ui_print "********************************************"
 }
 
-
-# insert_line <file> <if search string> <before|after> <line match string> <inserted line>
-insert_line() {
-  local offset line;
-  if ! grep -q "$2" $1; then
-    case $3 in
-      before) offset=0;;
-      after) offset=1;;
-    esac;
-    line=$((`grep -n "$4" $1 | head -n1 | cut -d: -f1` + offset));
-    if [ -f $1 -a "$line" ] && [ "$(wc -l $1 | cut -d\  -f1)" -lt "$line" ]; then
-      echo "$5" >> $1;
-    else
-      sed -i "${line}s;^;${5}\n;" $1;
-    fi;
-  fi;
+# insert_section <file> <begin search string> <end search string> <content string>
+insert_section() {
+  if is_section_exists "$1" "$2" "$3"; then
+    replace_section "$1" "$2" "$3" "$2\n$4\n$3"
+  else
+    echo -e "$2\n$4\n$3" >> "$1"
+  fi
 }
 
-# remove_section <file> <begin search string> <end search string>
-remove_section() {
-  local begin endstr last end;
+# is_section_exists <file> <begin search string> <end search string>
+is_section_exists() {
+  local begin endstr end;
   begin=$(grep -n "$2" $1 | head -n1 | cut -d: -f1);
   if [ "$begin" ]; then
     if [ "$3" == " " -o ! "$3" ]; then
       endstr='^[[:space:]]*$';
-      last=$(wc -l $1 | cut -d\  -f1);
     else
       endstr="$3";
     fi;
     for end in $(grep -n "$endstr" $1 | cut -d: -f1) $last; do
       if [ "$end" ] && [ "$begin" -lt "$end" ]; then
-        sed -i "${begin},${end}d" $1;
-        break;
+        return;
       fi;
     done;
   fi;
+  return 1;
 }
 
 # replace_section <file> <begin search string> <end search string> <replacement string>
+# copy and fix last line issue from anykernel3/ak3_core.sh
 replace_section() {
   local begin endstr last end;
   begin=$(grep -n "$2" $1 | head -n1 | cut -d: -f1);
   if [ "$begin" ]; then
     if [ "$3" == " " -o ! "$3" ]; then
       endstr='^[[:space:]]*$';
-      last=$(wc -l $1 | cut -d\  -f1);
     else
       endstr="$3";
     fi;
+    last=$(wc -l $1 | cut -d\  -f1);
     for end in $(grep -n "$endstr" $1 | cut -d: -f1) $last; do
       if [ "$end" ] && [ "$begin" -lt "$end" ]; then
         sed -i "${begin},${end}d" $1;
-        test "$end" == "$last" && echo >> $1;
-        sed -i "${begin}s;^;${4}\n;" $1;
+        if [ "$end" == "$last" ]; then
+          echo >> $1;
+          sed -i "${begin}s;^;${4}\n;" $1;
+          sed -i '$d' $1;
+        else
+          sed -i "${begin}s;^;${4}\n;" $1;
+        fi
         break;
       fi;
     done;
@@ -188,24 +184,18 @@ on_install() {
 
   set_permissions
 
-  section_begin='### HID BEGIN'
-  section_end='### HID END'
+  section_begin='### HID GADGET BEGIN'
+  section_end='### HID GADGET END'
 
   mount -o rw,remount / || mount -o rw,remount /system
 
   unzip -o "$ZIPFILE" 'hid-gadget/*' -d / >&2
 
   # Patch init.usb.configfs.rc
-  remove_section /init.usb.configfs.rc "${section_begin}" "${section_end}"
-  echo -e "${section_begin}\n${section_end}\n" >> /init.usb.configfs.rc
-  replace_section /init.usb.configfs.rc "${section_begin}" "${section_end}" "${section_begin}\nimport /hid-gadget/hid-gadget.rc\n${section_end}"
-  import /system/etc/init/hid-gadget.rc
+  insert_section /init.usb.configfs.rc "${section_begin}" "${section_end}" "import /hid-gadget/hid-gadget.rc"
 
   # Patch ueventd.rc
-  remove_section /ueventd.rc "${section_begin}" "${section_end}"
-  echo -e "${section_begin}\n${section_end}\n" >> /ueventd.rc
-  replace_section /ueventd.rc "${section_begin}" "${section_end}" "${section_begin}\n/dev/hidg* 0666 root root\n${section_end}"
-  # insert_line /ueventd.rc "/dev/hidg" after "/dev/vndbinder.*root.*root" "# HID driver\n/dev/hidg* 0666 root root"
+  insert_section /ueventd.rc "${section_begin}" "${section_end}" "/dev/hidg* 0666 root root"
 
   mount -o ro,remount / || mount -o ro,remount /system
 }
