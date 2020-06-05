@@ -1,6 +1,6 @@
-id=fix-hifi-quad-dac-for-lg-g7
+id=lg-g7-fix-hifi-quad-dac
 name=Fix HiFi Quad DAC for LG G7
-version=0.1.0
-versionCode=1
+version=0.1.1
+versionCode=101
 author=fasheng
 description=Fix HiFi Quad DAC for LG G7 on GSI and custom roms
