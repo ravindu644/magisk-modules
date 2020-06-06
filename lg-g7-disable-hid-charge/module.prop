@@ -1,0 +1,6 @@
+id=lg-g7-disable-hid-charge
+name=Disable hid.charge for LG G7
+version=0.1.0
+versionCode=100
+author=fasheng
+description=Disable hid.charge for LG G7 to fix nethunter-hid-gadget `/dev/hidgX` device index start with 1 instead of 0
