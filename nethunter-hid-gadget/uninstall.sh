@@ -32,5 +32,3 @@ ui_print 'Restore ueventd.rc'
 remove_section /ueventd.rc "${section_begin}" "${section_end}"
 
 mount -o ro,remount / || mount -o ro,remount /system
-
-/vendor/ueventd.rc
