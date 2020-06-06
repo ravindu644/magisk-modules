@@ -1,6 +1,6 @@
 id=nethunter-hid-gadget
 name=Enable Nethunter HID gadget function
-version=0.1.4
-versionCode=104
+version=0.1.5
+versionCode=105
 author=fasheng
 description=Enable Nethunter HID gadget function to emulate Android device as USB keyboard/mouse
