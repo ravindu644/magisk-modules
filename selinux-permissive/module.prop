@@ -1,0 +1,6 @@
+id=selinux-permissive
+name=Set SELinux to Permissive
+version=0.1.0
+versionCode=100
+author=fasheng
+description=Set SELinux to Permissive
