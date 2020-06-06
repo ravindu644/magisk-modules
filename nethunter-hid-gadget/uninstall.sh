@@ -18,17 +18,21 @@ remove_section() {
   fi;
 }
 
+hardware=$(getprop ro.hardware)
 section_begin='### HID GADGET BEGIN'
 section_end='### HID GADGET END'
+targetfile=
 
-mount -o rw,remount / || mount -o rw,remount /system
+mount -o rw,remount /vendor || mount -o rw,remount /system
 
-rm -rf /hid-gadget
+rm -rf /vendor/nethunter-hid-gadget
 
-ui_print 'Restore init.usb.configfs.rc'
-remove_section /init.usb.configfs.rc "${section_begin}" "${section_end}"
+targetfile="/vendor/etc/init/hw/init.${hardware}.rc"
+ui_print "- Restore ${targetfile}"
+remove_section "${targetfile}" "${section_begin}" "${section_end}"
 
-ui_print 'Restore ueventd.rc'
-remove_section /ueventd.rc "${section_begin}" "${section_end}"
+targetfile="/vendor/ueventd.rc"
+ui_print "- Restore ${targetfile}"
+remove_section "${targetfile}" "${section_begin}" "${section_end}"
 
-mount -o ro,remount / || mount -o ro,remount /system
+mount -o ro,remount /vendor || mount -o ro,remount /system

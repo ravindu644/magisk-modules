@@ -177,27 +177,30 @@ replace_section() {
 # Copy/extract your module files into $MODPATH in on_install.
 
 on_install() {
+  local hardware=$(getprop ro.hardware)
+  local section_begin='### HID GADGET BEGIN'
+  local section_end='### HID GADGET END'
+  local targetfile=
+
+  mount -o rw,remount /vendor || mount -o rw,remount /system
+
   # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
   # Extend/change the logic to whatever you want
   ui_print "- Extracting module files"
-  unzip -o "$ZIPFILE" 'system/*' -d $MODPATH >&2
+  unzip -o "$ZIPFILE" 'nethunter-hid-gadget/*' -d /vendor >&2
 
-  set_permissions
+  targetfile="/vendor/etc/init/hw/init.${hardware}.rc"
+  ui_print "- Patch ${targetfile}"
+  mkdir -p "/vendor/etc/init/hw/"
+  chown root:shell "/vendor/etc/init/hw/"
+  touch "${targetfile}"
+  insert_section "${targetfile}" "${section_begin}" "${section_end}" "import /vendor/nethunter-hid-gadget/init.nethunter.rc"
 
-  section_begin='### HID GADGET BEGIN'
-  section_end='### HID GADGET END'
+  targetfile="/vendor/ueventd.rc"
+  ui_print "- Patch ${targetfile}"
+  insert_section "${targetfile}" "${section_begin}" "${section_end}" "/dev/hidg* 0666 root root"
 
-  mount -o rw,remount / || mount -o rw,remount /system
-
-  unzip -o "$ZIPFILE" 'nethunter-hid-gadget/*' -d / >&2
-
-  ui_print 'Patch init.usb.configfs.rc'
-  insert_section /init.usb.configfs.rc "${section_begin}" "${section_end}" "import /nethunter-hid-gadget/init.nethunter.rc"
-
-  ui_print 'Patch ueventd.rc'
-  insert_section /ueventd.rc "${section_begin}" "${section_end}" "/dev/hidg* 0666 root root"
-
-  mount -o ro,remount / || mount -o ro,remount /system
+  mount -o ro,remount /vendor || mount -o ro,remount /system
 }
 
 # Only some special files require specific permissions
