@@ -113,9 +113,9 @@ REPLACE="
 # Set what you want to display when installing your module
 
 print_modname() {
-  ui_print "********************************************"
-  ui_print "*   Enable HID gadget function - fasheng   *"
-  ui_print "********************************************"
+  ui_print "******************************************************"
+  ui_print "*   Enable Nethunter HID gadget function - fasheng   *"
+  ui_print "******************************************************"
 }
 
 # insert_section <file> <begin search string> <end search string> <content string>
@@ -189,12 +189,12 @@ on_install() {
 
   mount -o rw,remount / || mount -o rw,remount /system
 
-  unzip -o "$ZIPFILE" 'hid-gadget/*' -d / >&2
+  unzip -o "$ZIPFILE" 'nethunter-hid-gadget/*' -d / >&2
 
-  # Patch init.usb.configfs.rc
-  insert_section /init.usb.configfs.rc "${section_begin}" "${section_end}" "import /hid-gadget/hid-gadget.rc"
+  ui_print 'Patch init.usb.configfs.rc'
+  insert_section /init.usb.configfs.rc "${section_begin}" "${section_end}" "import /nethunter-hid-gadget/init.nethunter.rc"
 
-  # Patch ueventd.rc
+  ui_print 'Patch ueventd.rc'
   insert_section /ueventd.rc "${section_begin}" "${section_end}" "/dev/hidg* 0666 root root"
 
   mount -o ro,remount / || mount -o ro,remount /system

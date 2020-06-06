@@ -25,10 +25,10 @@ mount -o rw,remount / || mount -o rw,remount /system
 
 rm -rf /hid-gadget
 
-# Restore init.usb.configfs.rc
+ui_print 'Restore init.usb.configfs.rc'
 remove_section /init.usb.configfs.rc "${section_begin}" "${section_end}"
 
-# Restore ueventd.rc
+ui_print 'Restore ueventd.rc'
 remove_section /ueventd.rc "${section_begin}" "${section_end}"
 
 mount -o ro,remount / || mount -o ro,remount /system
