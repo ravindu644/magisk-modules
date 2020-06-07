@@ -187,14 +187,14 @@ on_install() {
   # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
   # Extend/change the logic to whatever you want
   ui_print "- Extracting module files"
-  unzip -o "$ZIPFILE" 'nethunter-hid-gadget/*' -d /vendor >&2
+  unzip -o "$ZIPFILE" 'init.nethunter.rc' -d /vendor/etc/init >&2
+  unzip -o "$ZIPFILE" '*.bin' -d /vendor >&2
 
-  targetfile="/vendor/etc/init/hw/init.${hardware}.rc"
-  ui_print "- Patch ${targetfile}"
-  mkdir -p "/vendor/etc/init/hw/"
-  chown root:shell "/vendor/etc/init/hw/"
-  touch "${targetfile}"
-  insert_section "${targetfile}" "${section_begin}" "${section_end}" "import /vendor/nethunter-hid-gadget/init.nethunter.rc"
+  targetfile="/vendor/etc/init/init.nethunter.rc"
+  ui_print "- Fix permission ${targetfile}"
+  chown 0.0 "${targetfile}"
+  chmod 0644 "${targetfile}"
+  chcon u:object_r:system_file:s0 "${targetfile}"
 
   targetfile="/vendor/ueventd.rc"
   ui_print "- Patch ${targetfile}"

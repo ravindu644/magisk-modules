@@ -25,11 +25,13 @@ targetfile=
 
 mount -o rw,remount /vendor || mount -o rw,remount /system
 
-rm -rf /vendor/nethunter-hid-gadget
+ui_print "- Remove keyboard-descriptor.bin and mouse-descriptor.bin"
+rm -rf /vendor/keyboard-descriptor.bin
+rm -rf /vendor/mouse-descriptor.bin
 
-targetfile="/vendor/etc/init/hw/init.${hardware}.rc"
-ui_print "- Restore ${targetfile}"
-remove_section "${targetfile}" "${section_begin}" "${section_end}"
+targetfile="/vendor/etc/init/init.nethunter.rc"
+ui_print "- Remove ${targetfile}"
+rm "${targetfile}"
 
 targetfile="/vendor/ueventd.rc"
 ui_print "- Restore ${targetfile}"
