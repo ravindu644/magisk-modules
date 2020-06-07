@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+rm -rvf release
+mkdir release
 for d in *; do
   module_prop="${d}/module.prop"
   if [ -f "${module_prop}" ]; then
