@@ -128,21 +128,21 @@ on_install() {
 
   set_permissions
 
-  mount -o rw,remount /system || mount -o rw,remount /
+  mount -o rw,remount /vendor || mount -o rw,remount /system
   local targetfile=
 
-  targetfile="/etc/init/android.hardware.light@2.0-service.judyln.rc"
+  targetfile="/vendor/etc/init/android.hardware.light@2.0-service.judyln.rc"
   ui_print "- Setup ${targetfile}"
-  unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln.rc' -d /etc/init >&2
+  unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln.rc' -d /vendor/etc/init >&2
   set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
 
-  targetfile="/system/bin/hw/android.hardware.light@2.0-service.judyln"
+  targetfile="/vendor/bin/hw/android.hardware.light@2.0-service.judyln"
   ui_print "- Setup ${targetfile}"
-  mkdir -p /system/bin/hw
-  unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln' -d /system/bin/hw >&2
+  mkdir -p /vendor/bin/hw
+  unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln' -d /vendor/bin/hw >&2
   set_perm "${targetfile}" root shell 0755 u:object_r:system_file:s0
 
-  mount -o ro,remount /system || mount -o ro,remount /
+  mount -o ro,remount /vendor || mount -o ro,remount /system
 }
 
 # Only some special files require specific permissions
