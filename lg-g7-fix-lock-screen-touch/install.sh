@@ -127,6 +127,28 @@ on_install() {
   unzip -o "$ZIPFILE" 'system/*' -d $MODPATH >&2
 
   set_permissions
+
+  mount -o rw,remount /vendor || mount -o rw,remount /system
+  local targetfile=
+
+  targetfile="/vendor/etc/init/vendor.lineage.touch@1.0-service.judyln.rc"
+  ui_print "- Setup ${targetfile}"
+  unzip -o "$ZIPFILE" 'vendor.lineage.touch@1.0-service.judyln.rc' -d /vendor/etc/init >&2
+  set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
+
+  targetfile="/vendor/bin/hw/vendor.lineage.touch@1.0-service.judyln"
+  ui_print "- Setup ${targetfile}"
+  mkdir -p /vendor/bin/hw
+  unzip -o "$ZIPFILE" 'vendor.lineage.touch@1.0-service.judyln' -d /vendor/bin/hw >&2
+  set_perm "${targetfile}" root shell 0755 u:object_r:system_file:s0
+
+  targetfile="/vendor/lib64/vendor.lineage.touch@1.0.so"
+  ui_print "- Setup ${targetfile}"
+  mkdir -p /vendor/lib64
+  unzip -o "$ZIPFILE" 'vendor.lineage.touch@1.0.so' -d /vendor/lib64 >&2
+  set_perm "${targetfile}" root shell 0644 u:object_r:system_file:s0
+
+  mount -o ro,remount /vendor || mount -o ro,remount /system
 }
 
 # Only some special files require specific permissions
