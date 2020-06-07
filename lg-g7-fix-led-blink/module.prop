@@ -1,6 +1,6 @@
 id=lg-g7-fix-led-blink
 name=Fix LED Blink for LG G7
-version=0.1.1
-versionCode=101
+version=0.1.2
+versionCode=102
 author=fasheng
 description=Fix LED Blink for LG G7 on GSI and custom roms
