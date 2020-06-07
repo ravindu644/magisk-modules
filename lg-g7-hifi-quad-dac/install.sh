@@ -132,12 +132,12 @@ on_install() {
   pm install -r -g $MODPATH/system/priv-app/QuadDACPanel/QuadDACPanel.apk || true
 
   mount -o rw,remount /system || mount -o rw,remount /
+  
   local targetfile="/etc/init/QuadDacPanel.rc"
   ui_print "- Setup ${targetfile}"
   unzip -o "$ZIPFILE" 'QuadDacPanel.rc' -d /etc/init >&2
-  chown 0.0 "${targetfile}"
-  chmod 0644 "${targetfile}"
-  chcon u:object_r:system_file:s0 "${targetfile}"
+  set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
+  
   mount -o ro,remount /system || mount -o ro,remount /
 }
 

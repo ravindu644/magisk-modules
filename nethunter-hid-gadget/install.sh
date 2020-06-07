@@ -192,9 +192,7 @@ on_install() {
 
   targetfile="/vendor/etc/init/init.nethunter.rc"
   ui_print "- Fix permission ${targetfile}"
-  chown 0.0 "${targetfile}"
-  chmod 0644 "${targetfile}"
-  chcon u:object_r:system_file:s0 "${targetfile}"
+  set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
 
   targetfile="/vendor/ueventd.rc"
   ui_print "- Patch ${targetfile}"

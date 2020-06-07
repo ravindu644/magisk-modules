@@ -134,17 +134,13 @@ on_install() {
   targetfile="/etc/init/android.hardware.light@2.0-service.judyln.rc"
   ui_print "- Setup ${targetfile}"
   unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln.rc' -d /etc/init >&2
-  chown 0.0 "${targetfile}"
-  chmod 0644 "${targetfile}"
-  chcon u:object_r:system_file:s0 "${targetfile}"
+  set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
 
   targetfile="/system/bin/hw/android.hardware.light@2.0-service.judyln"
   ui_print "- Setup ${targetfile}"
   mkdir -p /system/bin/hw
   unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln' -d /system/bin/hw >&2
-  chown root:shell "${targetfile}"
-  chmod 0755 "${targetfile}"
-  chcon u:object_r:system_file:s0 "${targetfile}"
+  set_perm "${targetfile}" root shell 0755 u:object_r:system_file:s0
 
   mount -o ro,remount /system || mount -o ro,remount /
 }
