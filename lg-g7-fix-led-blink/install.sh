@@ -127,6 +127,26 @@ on_install() {
   unzip -o "$ZIPFILE" 'system/*' -d $MODPATH >&2
 
   set_permissions
+
+  mount -o rw,remount /system || mount -o rw,remount /
+  local targetfile=
+
+  targetfile="/etc/init/android.hardware.light@2.0-service.judyln.rc"
+  ui_print "- Setup ${targetfile}"
+  unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln.rc' -d /etc/init >&2
+  chown 0.0 "${targetfile}"
+  chmod 0644 "${targetfile}"
+  chcon u:object_r:system_file:s0 "${targetfile}"
+
+  targetfile="/system/bin/hw/android.hardware.light@2.0-service.judyln"
+  ui_print "- Setup ${targetfile}"
+  mkdir -p /system/bin/hw
+  unzip -o "$ZIPFILE" 'android.hardware.light@2.0-service.judyln' -d /system/bin/hw >&2
+  chown root:shell "${targetfile}"
+  chmod 0755 "${targetfile}"
+  chcon u:object_r:system_file:s0 "${targetfile}"
+
+  mount -o ro,remount /system || mount -o ro,remount /
 }
 
 # Only some special files require specific permissions
@@ -136,7 +156,7 @@ on_install() {
 set_permissions() {
   # The following is the default rule, DO NOT remove
   set_perm_recursive $MODPATH 0 0 0755 0644
-  set_perm $MODPATH/system/bin/hw/android.hardware.light@2.0-service.judyln 0 2000 0755
+  # set_perm $MODPATH/system/bin/hw/android.hardware.light@2.0-service.judyln 0 2000 0755
 
   # Here are some examples:
   # set_perm_recursive  $MODPATH/system/lib       0     0       0755      0644
