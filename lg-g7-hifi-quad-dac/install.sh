@@ -113,9 +113,9 @@ REPLACE="
 # Set what you want to display when installing your module
 
 print_modname() {
-  ui_print "*********************************************"
-  ui_print "*   Fix HiFi Quad DAC for LG G7 - fasheng   *"
-  ui_print "*********************************************"
+  ui_print "************************************************"
+  ui_print "*   Enable HiFi Quad DAC for LG G7 - fasheng   *"
+  ui_print "************************************************"
 }
 
 # Copy/extract your module files into $MODPATH in on_install.
@@ -130,6 +130,15 @@ on_install() {
 
   ui_print "- Installing APK"
   pm install -r -g $MODPATH/system/priv-app/QuadDACPanel/QuadDACPanel.apk || true
+
+  mount -o rw,remount /system || mount -o rw,remount /
+  local targetfile="/etc/init/QuadDacPanel.rc"
+  ui_print "- Setup ${targetfile}"
+  unzip -o "$ZIPFILE" 'QuadDacPanel.rc' -d /etc/init >&2
+  chown 0.0 "${targetfile}"
+  chmod 0644 "${targetfile}"
+  chcon u:object_r:system_file:s0 "${targetfile}"
+  mount -o ro,remount /system || mount -o ro,remount /
 }
 
 # Only some special files require specific permissions

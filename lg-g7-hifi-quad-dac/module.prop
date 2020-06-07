@@ -1,0 +1,6 @@
+id=lg-g7-hifi-quad-dac
+name=Enable HiFi Quad DAC for LG G7
+version=0.1.1
+versionCode=101
+author=fasheng
+description=Enable HiFi Quad DAC for LG G7 on GSI and custom roms
