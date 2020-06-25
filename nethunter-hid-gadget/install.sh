@@ -184,13 +184,18 @@ on_install() {
 
   mount -o rw,remount /vendor || mount -o rw,remount /system
 
+  local init_rc='init.nethunter.rc'
+  if [ -e /config/usb_gadget/g1/configs/c.1 ]; then
+    init_rc='init.nethunter-android-composite.rc'
+  fi
+
   # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
   # Extend/change the logic to whatever you want
   ui_print "- Extracting module files"
-  unzip -o "$ZIPFILE" 'init.nethunter.rc' -d /vendor/etc/init >&2
+  unzip -o "$ZIPFILE" "${init_rc}" -d /vendor/etc/init >&2
   unzip -o "$ZIPFILE" '*.bin' -d /vendor >&2
 
-  targetfile="/vendor/etc/init/init.nethunter.rc"
+  targetfile="/vendor/etc/init/${init_rc}"
   ui_print "- Fix permission ${targetfile}"
   set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
 

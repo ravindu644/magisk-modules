@@ -33,6 +33,10 @@ targetfile="/vendor/etc/init/init.nethunter.rc"
 ui_print "- Remove ${targetfile}"
 rm "${targetfile}"
 
+targetfile="/vendor/etc/init/init.nethunter-android-composite.rc"
+ui_print "- Remove ${targetfile}"
+rm "${targetfile}"
+
 targetfile="/vendor/ueventd.rc"
 ui_print "- Restore ${targetfile}"
 remove_section "${targetfile}" "${section_begin}" "${section_end}"
