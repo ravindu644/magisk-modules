@@ -8,5 +8,5 @@ MODDIR=${0%/*}
 
 # This script will be executed in late_start service mode
 
-sleep 30
-setprop sys.usb.config win,hid,adb
+# sleep 30
+# setprop sys.usb.config win,hid,adb
