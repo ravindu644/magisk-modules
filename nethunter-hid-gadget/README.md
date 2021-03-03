@@ -11,4 +11,4 @@ then connect usb to PC and apps that support gadget will work, such as
 - Not working and dmesg shows 'mkdir() failed: Function not implemented'
 
   Your kernel don't support hid function for configfs, set
-  `CONFIG_USB_CONFIGFS_F_HID=y` and recomnpile the kernel.
+  `CONFIG_USB_CONFIGFS_F_HID=y` and recompile the kernel.
