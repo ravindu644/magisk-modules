@@ -192,8 +192,8 @@ on_install() {
   # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
   # Extend/change the logic to whatever you want
   ui_print "- Extracting module files"
-  unzip -o "$ZIPFILE" "${init_rc}" -d /vendor/etc/init >&2
-  unzip -o "$ZIPFILE" '*.bin' -d /vendor >&2
+  unzip -o "$ZIPFILE" "${init_rc}" -d /vendor/etc/init
+  unzip -o "$ZIPFILE" '*.bin' -d /vendor
 
   targetfile="/vendor/etc/init/${init_rc}"
   ui_print "- Fix permission ${targetfile}"
