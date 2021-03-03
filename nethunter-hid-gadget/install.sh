@@ -174,36 +174,93 @@ replace_section() {
   fi;
 }
 
+# remount as read write
+remount_rw() {
+  # Remount as read write
+  if mountpoint -q /vendor; then
+    mount -o rw,remount /vendor
+  elif mountpoint -q /system; then
+    mount -o rw,remount /system
+  elif mountpoint -q /; then
+    mount -o rw,remount /
+  fi
+
+  if mountpoint -q /vendor/etc; then
+    if is_overlay_mountpont /vendor/etc; then
+      vendor_etc_dir=$(get_overlay_lowerdir /vendor/etc)
+      ui_print "- Found overly mount on /vendor/etc, lowerdir is ${vendor_etc_dir}"
+      if mountpoint -q /system; then
+        mount -o rw,remount /system
+      elif mountpoint -q /; then
+        mount -o rw,remount /
+      fi
+    else
+      mount -o rw,remount /vendor/etc
+    fi
+  fi
+}
+
+# remount as read only
+remount_ro() {
+  # Remount as read only
+  if mountpoint -q /vendor; then
+    mount -o ro,remount /vendor
+  fi
+  if mountpoint -q /system; then
+    mount -o ro,remount /system
+  fi
+  if mountpoint -q /; then
+    mount -o rw,remount /
+  fi
+}
+
+# arg1: mount path
+is_overlay_mountpont() {
+  mount -t overlay | grep -q "on ${1} type overlay "
+}
+
+# arg1: mount path
+get_mount_options() {
+  mount | grep " on ${1} type " | sed "s/.*(\(.*\))$/\1/" | tr ',' '\n'
+}
+
+# arg1: mount path
+get_overlay_lowerdir() {
+  get_mount_options "${1}" | grep '^lowerdir=' | sed 's/^lowerdir=//' | sed 's/:.*$//'
+}
+
 # Copy/extract your module files into $MODPATH in on_install.
 
+vendor_dir='/vendor'
+vendor_etc_dir='/vendor/etc'
 on_install() {
   local hardware=$(getprop ro.hardware)
   local section_begin='### HID GADGET BEGIN'
   local section_end='### HID GADGET END'
   local targetfile=
 
-  mount -o rw,remount /vendor || mount -o rw,remount /system
+  remount_rw
 
+  # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
+  # Extend/change the logic to whatever you want
   local init_rc='init.nethunter.rc'
   if [ -e /config/usb_gadget/g1/configs/c.1 ]; then
     init_rc='init.nethunter-android-composite.rc'
   fi
-
-  # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
-  # Extend/change the logic to whatever you want
+  ui_print "- Use ${init_rc}"
   ui_print "- Extracting module files"
-  unzip -o "$ZIPFILE" "${init_rc}" -d /vendor/etc/init
-  unzip -o "$ZIPFILE" '*.bin' -d /vendor
+  unzip -o "$ZIPFILE" "${init_rc}" -d "${vendor_etc_dir}"/init
+  unzip -o "$ZIPFILE" '*.bin' -d "${vendor_dir}"
 
   targetfile="/vendor/etc/init/${init_rc}"
   ui_print "- Fix permission ${targetfile}"
   set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
 
-  targetfile="/vendor/ueventd.rc"
+  targetfile="${vendor_dir}/ueventd.rc"
   ui_print "- Patch ${targetfile}"
   insert_section "${targetfile}" "${section_begin}" "${section_end}" "/dev/hidg* 0666 root root"
 
-  mount -o ro,remount /vendor || mount -o ro,remount /system
+  remount_ro
 }
 
 # Only some special files require specific permissions

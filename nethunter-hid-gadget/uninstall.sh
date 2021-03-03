@@ -18,27 +18,69 @@ remove_section() {
   fi;
 }
 
+# remount as read write
+remount_rw() {
+  # Remount as read write
+  if mountpoint -q /vendor; then
+    mount -o rw,remount /vendor
+  elif mountpoint -q /system; then
+    mount -o rw,remount /system
+  elif mountpoint -q /; then
+    mount -o rw,remount /
+  fi
+
+  if mountpoint -q /vendor/etc; then
+    if is_overlay_mountpont /vendor/etc; then
+      vendor_etc_dir=$(get_overlay_lowerdir /vendor/etc)
+      ui_print "- Found overly mount on /vendor/etc, lowerdir is ${vendor_etc_dir}"
+      if mountpoint -q /system; then
+        mount -o rw,remount /system
+      elif mountpoint -q /; then
+        mount -o rw,remount /
+      fi
+    else
+      mount -o rw,remount /vendor/etc
+    fi
+  fi
+}
+
+# remount as read only
+remount_ro() {
+  # Remount as read only
+  if mountpoint -q /vendor; then
+    mount -o ro,remount /vendor
+  fi
+  if mountpoint -q /system; then
+    mount -o ro,remount /system
+  fi
+  if mountpoint -q /; then
+    mount -o rw,remount /
+  fi
+}
+
 hardware=$(getprop ro.hardware)
 section_begin='### HID GADGET BEGIN'
 section_end='### HID GADGET END'
 targetfile=
+vendor_dir='/vendor'
+vendor_etc_dir='/vendor/etc'
 
-mount -o rw,remount /vendor || mount -o rw,remount /system
+remount_rw
 
 ui_print "- Remove keyboard-descriptor.bin and mouse-descriptor.bin"
-rm -rf /vendor/keyboard-descriptor.bin
-rm -rf /vendor/mouse-descriptor.bin
+rm -rf "${vendor_dir}/keyboard-descriptor.bin"
+rm -rf "${vendor_dir}/mouse-descriptor.bin"
 
-targetfile="/vendor/etc/init/init.nethunter.rc"
+targetfile="${vendor_etc_dir}/init/init.nethunter.rc"
 ui_print "- Remove ${targetfile}"
 rm "${targetfile}"
 
-targetfile="/vendor/etc/init/init.nethunter-android-composite.rc"
+targetfile="${vendor_etc_dir}/init/init.nethunter-android-composite.rc"
 ui_print "- Remove ${targetfile}"
 rm "${targetfile}"
 
-targetfile="/vendor/ueventd.rc"
+targetfile="${vendor_dir}/ueventd.rc"
 ui_print "- Restore ${targetfile}"
 remove_section "${targetfile}" "${section_begin}" "${section_end}"
 
-mount -o ro,remount /vendor || mount -o ro,remount /system
+remount_ro
