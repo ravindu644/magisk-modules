@@ -286,8 +286,19 @@ on_install() {
   fi
   ui_print "- Choose ${init_rc}"
 
+  targetfile="${vendor_etc_dir}/init/init.nethunter.rc"
+  if [ -f "${targetfile}" ]; then
+    ui_print "- Remove old ${targetfile}"
+    rm "${targetfile}"
+  fi
+  targetfile="${vendor_etc_dir}/init/init.nethunter-android-composite.rc"
+  if [ -f "${targetfile}" ]; then
+    ui_print "- Remove old ${targetfile}"
+    rm "${targetfile}"
+  fi
+
   ui_print "- Extracting module files"
-  unzip -o "$ZIPFILE" "${init_rc}" -d "${vendor_etc_dir}"/init
+  unzip -o "$ZIPFILE" "${init_rc}" -d "${vendor_etc_dir}/init"
   unzip -o "$ZIPFILE" '*.bin' -d "${vendor_dir}"
 
   targetfile="${vendor_etc_dir}/init/${init_rc}"

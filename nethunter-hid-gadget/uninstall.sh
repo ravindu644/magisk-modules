@@ -72,12 +72,16 @@ rm -rf "${vendor_dir}/keyboard-descriptor.bin"
 rm -rf "${vendor_dir}/mouse-descriptor.bin"
 
 targetfile="${vendor_etc_dir}/init/init.nethunter.rc"
-ui_print "- Remove ${targetfile}"
-rm "${targetfile}"
+if [ -f "${targetfile}" ]; then
+  ui_print "- Remove ${targetfile}"
+  rm "${targetfile}"
+fi
 
 targetfile="${vendor_etc_dir}/init/init.nethunter-android-composite.rc"
-ui_print "- Remove ${targetfile}"
-rm "${targetfile}"
+if [ -f "${targetfile}" ]; then
+  ui_print "- Remove ${targetfile}"
+  rm "${targetfile}"
+fi
 
 targetfile="${vendor_dir}/ueventd.rc"
 ui_print "- Restore ${targetfile}"
