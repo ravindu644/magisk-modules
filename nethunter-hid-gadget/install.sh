@@ -112,6 +112,30 @@ REPLACE="
 
 # Set what you want to display when installing your module
 
+# copy from Unity (Un)Install Utility Functions
+run_addons() {
+  local OPT=`getopt -o mhiuv -- "$@"` NAME PNAME
+  eval set -- "$OPT"
+  while true; do
+    case "$1" in
+      -m) NAME=main; shift;;
+      -h) NAME=preinstall; PNAME="Preinstall"; shift;;
+      -i) NAME=install; PNAME="Install"; shift;;
+      -u) NAME=uninstall; PNAME="Uninstall"; shift;;
+      -v) NAME=postuninstall; PNAME="Postuninstall"; shift;;
+      --) shift; break;;
+    esac
+  done
+  if [ "$(ls -A $TMPDIR/addon/*/$NAME.sh 2>/dev/null)" ]; then
+    [ -z $PNAME ] || { ui_print " "; ui_print "- Running $PNAME Addons -"; }
+    for i in $TMPDIR/addon/*/$NAME.sh; do
+      ui_print "  Running $(echo $i | sed -r "s|$TMPDIR/addon/(.*)/$NAME.sh|\1|")..."
+      . $i
+    done
+    [ -z $PNAME ] || { ui_print " "; ui_print "- `echo $PNAME`ing (cont) -"; }
+  fi
+}
+
 print_modname() {
   ui_print "******************************************************"
   ui_print "*   Enable Nethunter HID gadget function - fasheng   *"
@@ -234,6 +258,14 @@ get_overlay_lowerdir() {
 vendor_dir='/vendor'
 vendor_etc_dir='/vendor/etc'
 on_install() {
+  # Unzip files
+  ui_print " "
+  ui_print "Unzipping files..."
+  unzip -oq "$ZIPFILE" -d $TMPDIR 2>/dev/null
+
+  # Preinstall Addons
+  run_addons -h
+
   local hardware=$(getprop ro.hardware)
   local section_begin='### HID GADGET BEGIN'
   local section_end='### HID GADGET END'
