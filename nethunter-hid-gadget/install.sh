@@ -275,11 +275,17 @@ on_install() {
 
   # The following is the default implementation: extract $ZIPFILE/system to $MODPATH
   # Extend/change the logic to whatever you want
-  local init_rc='init.nethunter.rc'
-  if [ -e /config/usb_gadget/g1/configs/c.1 ]; then
+  local init_rc=
+  ui_print "- Choose usb gadget type:"
+  ui_print "  Vol+ = new"
+  ui_print "  Vol- = older(Android Composite Gadget, kernel option CONFIG_USB_G_ANDROID=y)"
+  if $VKSEL; then
+    init_rc='init.nethunter.rc'
+  else
     init_rc='init.nethunter-android-composite.rc'
   fi
-  ui_print "- Use ${init_rc}"
+  ui_print "- Choose ${init_rc}"
+
   ui_print "- Extracting module files"
   unzip -o "$ZIPFILE" "${init_rc}" -d "${vendor_etc_dir}"/init
   unzip -o "$ZIPFILE" '*.bin' -d "${vendor_dir}"
