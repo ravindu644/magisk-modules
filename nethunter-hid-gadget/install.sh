@@ -290,7 +290,10 @@ on_install() {
   unzip -o "$ZIPFILE" "${init_rc}" -d "${vendor_etc_dir}"/init
   unzip -o "$ZIPFILE" '*.bin' -d "${vendor_dir}"
 
-  targetfile="/vendor/etc/init/${init_rc}"
+  targetfile="${vendor_etc_dir}/init/${init_rc}"
+  local gadget_path="/config/usb_gadget/g1/configs/$(ls /config/usb_gadget/g1/configs | head -n 1)"
+  ui_print "- Fix usb gadget path to: ${gadget_path}"
+  sed -i "s|/config/usb_gadget/g1/configs/.\.1|${gadget_path}|g" "${targetfile}"
   ui_print "- Fix permission ${targetfile}"
   set_perm "${targetfile}" 0 0 0644 u:object_r:system_file:s0
 
