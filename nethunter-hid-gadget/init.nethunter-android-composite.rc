@@ -4,7 +4,7 @@ on init
     export TERMINFO /system/etc/terminfo
     export TERM linux
 
-on boot
+on property:sys.boot_completed=1
     mkdir /config/usb_gadget/g1/functions/acm.usb0
     mkdir /config/usb_gadget/g1/functions/ecm.usb0
     mkdir /config/usb_gadget/g1/functions/hid.0
