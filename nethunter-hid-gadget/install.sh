@@ -277,7 +277,7 @@ on_install() {
   # Extend/change the logic to whatever you want
   local init_rc=
   ui_print "- Choose usb gadget type:"
-  ui_print "  Vol+ = new"
+  ui_print "  Vol+ = default"
   ui_print "  Vol- = older(Android Composite Gadget, kernel option CONFIG_USB_G_ANDROID=y)"
   if $VKSEL; then
     init_rc='init.nethunter.rc'
