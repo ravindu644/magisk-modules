@@ -1,0 +1,5 @@
+# This file will be read by resetprop
+
+# Multi Users
+fw.max_users=3
+fw.show_multiuserui=1
