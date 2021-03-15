@@ -1,0 +1,6 @@
+id=samsung-s9-fix-gsi-init-usb-configfs-rc
+name=Use arm64-aonly init.usb.configfs.rc for Samsung S9 GSI roms
+version=0.0.1
+versionCode=1
+author=fasheng
+description=Use arm64-aonly init.usb.configfs.rc for Samsung S9 GSI roms to enable nethunter HID gadget function
