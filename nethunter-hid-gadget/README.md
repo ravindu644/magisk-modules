@@ -12,6 +12,10 @@
    `/dev/hidgX` devices, then connect usb to PC and apps that support
    gadget will work, such as [USB Keyboard](https://github.com/pelya/android-keyboard-gadget).
 
+**NOTE:** This magisk module will edit/restore your /vendor directory
+when executing install/uninstall functions, and enable/disable module
+will do nothing.
+
 ## Q&A
 
 - Just not working after reboot
