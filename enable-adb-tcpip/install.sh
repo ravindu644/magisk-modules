@@ -113,9 +113,9 @@ REPLACE="
 # Set what you want to display when installing your module
 
 print_modname() {
-  ui_print "**************************************************"
-  ui_print "*   Set ADB TCP default port to 5555 - fasheng   *"
-  ui_print "**************************************************"
+  ui_print "*********************************************"
+  ui_print "*   Enable ADB TCPIP by default - fasheng   *"
+  ui_print "*********************************************"
 }
 
 # Copy/extract your module files into $MODPATH in on_install.
