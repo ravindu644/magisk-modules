@@ -1,0 +1,3 @@
+# This file will be read by resetprop
+# Example: Change dpi
+service.adb.tcp.port=5555

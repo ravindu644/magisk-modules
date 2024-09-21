@@ -1,0 +1,6 @@
+id=set-adb-tcp-port-5555
+name=Set ADB TCP default port to 5555
+version=0.1.0
+versionCode=100
+author=fasheng
+description=Set ADB TCP default port to 5555 so just ignore the given random port when connecting over WiFi
