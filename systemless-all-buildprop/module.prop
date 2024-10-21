@@ -1,0 +1,6 @@
+id=systemless-all-buildprop
+name=Make all build.prop file be systemless and editable
+version=0.0.1
+versionCode=1
+author=fasheng
+description=Make all build.prop file be systemless and editable
