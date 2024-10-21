@@ -1,0 +1,6 @@
+id=fingerprint-no-userdebug-test-keys
+name=Replace userdebug and test-keys in fingerprint
+version=0.0.1
+versionCode=1
+author=fasheng
+description=Replace userdebug/test-keys keywords to user/release-keys in all fingerprint that defined in build.prop
