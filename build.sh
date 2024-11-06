@@ -5,12 +5,13 @@ mkdir release
 for d in *; do
   module_prop="${d}/module.prop"
   if [ -f "${module_prop}" ]; then
-    source "${module_prop}"
+    id= version=
+    source "${module_prop}" 2>/dev/null
     release_zip="../release/${id}_${version}.zip"
     (
       cd "${d}"
-      rm "${release_zip}"
-      7z a "${release_zip}" *
+      echo "Generate release/${id}_${version}.zip"
+      7z a -bso0 "${release_zip}" *
     )
   fi
 done
