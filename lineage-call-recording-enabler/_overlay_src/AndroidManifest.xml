@@ -3,9 +3,10 @@
     package="np.com.skstha.lineage.dialer.rro"
     android:versionCode="1"
     android:versionName="1.0"
-    android:compileSdkVersion="32"
-    android:compileSdkVersionCodename="12">
+    android:compileSdkVersion="35"
+    android:compileSdkVersionCodename="15">
 
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="29"/>
     <overlay
         android:isStatic="true"
         android:priority="1"
