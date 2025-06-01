@@ -2,7 +2,7 @@
 
 rm -rvf release
 mkdir release
-for d in *; do
+for d in [^_]*; do
   module_prop="${d}/module.prop"
   if [ -f "${module_prop}" ]; then
     id= version=
@@ -11,7 +11,7 @@ for d in *; do
     (
       cd "${d}"
       echo "Generate release/${id}_${version}.zip"
-      7z a -bso0 "${release_zip}" *
+      7z a -bso0 "${release_zip}" [^_]*
     )
   fi
 done
