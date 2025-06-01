@@ -1,7 +1,7 @@
 id=lineage-enable-call-recording
 name=Lineage enable call recording
-version=1.1
-versionCode=3
+version=1.2
+versionCode=12
 author=fasheng
-description=Enables call recording in Lineage OS Dialer for all countries. Fill targetSdkversion to support lineage 22. Fork from https://github.com/2shrestha22/lineage-call-recording-enabler
+description=Enables call recording in Lineage OS Dialer for all countries. Fix selinux permission and fill targetSdkversion to support Lineage OS 22. Reference https://github.com/2shrestha22/lineage-call-recording-enabler
 updateJson=
