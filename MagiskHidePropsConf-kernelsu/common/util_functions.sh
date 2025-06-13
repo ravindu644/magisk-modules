@@ -1110,7 +1110,7 @@ settings_placement() {
 	UPDATEV=$(get_file_value $UPDATELATEFILE "SCRIPTV=")
 	UPDATETRANSF=$(get_file_value $UPDATELATEFILE "SETTRANSF=")
 	NOTTRANSF=$(get_file_value $UPDATELATEFILE "NOTTRANSF=")
-	if [ -f "$LATEFILE" ] && [ -d "$MODULESPATH/MagiskHidePropsConf" ]; then
+	if [ -f "$LATEFILE" ] && [ -d "$MODULESPATH/MagiskHidePropsConf-kernelsu" ]; then
 		FILEV=$(get_file_value $LATEFILE "SCRIPTV=")
 		FILETRANSF=$(get_file_value $LATEFILE "SETTRANSF=")
 		LATEFILETMP="$LATEFILE"

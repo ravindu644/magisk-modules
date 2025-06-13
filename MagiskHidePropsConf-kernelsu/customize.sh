@@ -16,7 +16,7 @@ ui_print "************************"
 ui_print ""
 
 # Remove module directory if it exists on a fresh install
-if [ ! -d "$MODULESPATH/MagiskHidePropsConf"] && [ -d "$MHPCPATH" ]; then
+if [ ! -d "$MODULESPATH/MagiskHidePropsConf-kernelsu"] && [ -d "$MHPCPATH" ]; then
   rm -rf $MHPCPATH
 fi
 

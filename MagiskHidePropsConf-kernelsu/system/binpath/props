@@ -25,7 +25,7 @@ echo ""
 # =====================================================
 
 ADBPATHPH=ADB_PLACEHOLDER
-MODPATH=$ADBPATH/modules/MagiskHidePropsConf
+MODPATH=$ADBPATH/modules/MagiskHidePropsConf-kernelsu
 LATEFILEPH=LATE_PLACEHOLDER
 BOOTSTAGE="props"
 

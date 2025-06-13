@@ -1,4 +1,4 @@
-id=MagiskHidePropsConf
+id=MagiskHidePropsConf-kernelsu
 name=MagiskHide Props Config with kernelsu and apatch support
 version=6.1.2.1
 versionCode=76
