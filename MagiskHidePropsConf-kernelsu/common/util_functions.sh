@@ -15,6 +15,10 @@ fi
 # Checking Magisk Busybox
 if [ -z "$INSTFN" ] && [ "$BOOTSTAGE" != "post" -a "$BOOTSTAGE" != "late" ]; then
 	BBPATH=$ADBPATH/magisk/busybox
+    [ ! -f "$BBPATH" ] && BBPATH=$ADBPATH/ksu/bin/busybox
+    [ ! -f "$BBPATH" ] && BBPATH=$ADBPATH/ap/bin/busybox
+    [ ! -f "$BBPATH" ] && BBPATH=$(which busybox)
+    [ ! -f "$BBPATH" ] && BBPATH=$(which busybox_phh)
 	if [ -f "$BBPATH" ]; then
 		for ITEM in $($BBPATH --list | tail -n +3); do
 			alias $ITEM="$BBPATH $ITEM"
